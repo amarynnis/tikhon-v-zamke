@@ -202,7 +202,7 @@ button,input,select,textarea,dialog{font-family:var(--ui)}
 @media(max-width:600px){#keys{gap:4px}.slot{width:51px;height:46px;border-radius:14px}.slot .bag-item{width:40px;height:37px}#hudbtns .sound-control:hover .volume-wrap{width:83px;max-width:83px}#hudbtns .volume-wrap input{width:76px}#dialog{bottom:8px}}
 
 /* Precise menu alignment: equal breathing room around the main button. */
-.mcard{display:flex;flex-direction:column;align-items:stretch;padding-bottom:17px}
+.mcard{--footer-to-frame:63px;display:flex;flex-direction:column;align-items:stretch;padding-bottom:17px}
 .mcard .play{align-self:center;margin:13px auto 10px;min-height:58px;padding:5px 36px 7px;box-sizing:border-box}
 .modes .mode{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:95px;box-sizing:border-box}
 .modes .mn{min-height:2.5em;margin:0 0 8px;line-height:1.25}
@@ -519,7 +519,9 @@ html.game-fullscreen #btnFsWin{top:var(--fullscreen-controls-top);left:max(var(-
 .menu-exit .btn{display:grid;place-items:center;min-height:44px;font-size:clamp(17px,5vw,21px);padding:7px 8px;text-align:center;white-space:nowrap}
 .menu-exit .btn:focus-visible{outline:2px solid #f2d487;outline-offset:3px}
 .menu-exit-note{margin:17px 0 0;padding-top:10px;border-top:1px solid #c6d3d04d;color:#e2e9e5;font-size:14px;line-height:1.55}
-.menu-footer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 10px;padding-top:16px;text-align:center}
+.menu-footer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 10px;padding-top:var(--footer-to-frame);text-align:center}
+html.game-fullscreen #menu .mcard{padding-bottom:6px;border-bottom-width:20px}
+html.game-fullscreen #menu .menu-footer{margin-top:10px;padding-top:clamp(12px,2.6vh,20px)}
 .menu-exit-note a{color:#fffaf0;text-underline-offset:3px}
 .menu-exit-note a:focus-visible{outline:2px solid #f2d487;outline-offset:3px}
 
@@ -569,7 +571,7 @@ html.fullscreen-unavailable #hudbtns .fsb,html.fullscreen-unavailable #btnFsMenu
 #dialog .task-stage .opt,#dialog .task-stage .task-choice{min-height:44px}
 #dialog .task-stage .opt{padding-inline:12px}
 #menu{padding:max(9px,env(safe-area-inset-top,0px)) max(6px,env(safe-area-inset-right,0px)) max(9px,env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));overscroll-behavior:contain}
-#menu .mcard{border-width:23px;border-image-width:25px;width:min(92vw,690px);padding:0 10px 8px}
+#menu .mcard{--footer-to-frame:30px;border-width:23px;border-image-width:25px;width:min(92vw,690px);padding:0 10px 8px}
 #menu .modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 #menu .modes .mode{min-height:71px;padding:6px 4px}
 #menu .modes .mn{font-size:clamp(11px,3.2vw,16px);margin-bottom:4px}
@@ -579,7 +581,7 @@ html.fullscreen-unavailable #hudbtns .fsb,html.fullscreen-unavailable #btnFsMenu
 #menu button,#dialog button,.menu-exit button{touch-action:manipulation}
 @media(max-height:500px){
   #dialog,#dialog.task-preview{max-height:72dvh}
-  #menu .mcard{border-width:15px;border-image-width:17px}
+  #menu .mcard{--footer-to-frame:22px;border-width:15px;border-image-width:17px}
   #menu .modes{margin-block:6px 10px}
   #menu .modes .mode{min-height:52px}
   #menu .mcard .play{margin-top:8px;min-height:44px}
@@ -833,8 +835,8 @@ html.fullscreen-unavailable #hudbtns .fsb,html.fullscreen-unavailable #btnFsMenu
       <button class="mode" data-m="closed"><div class="mn">Закрытые слоги</div><div class="ms">АР · ОР · УР</div></button>
     </div>
     <button type="button" class="play" id="btnWordPicker" disabled>Дальше</button>
-    <p class="menu-exit-note menu-footer"><a href="https://t.me/amarynnis" target="_blank" rel="noopener noreferrer">Связь со мной</a> <span aria-hidden="true">·</span> <a href="https://t.me/amarynnis_channel" target="_blank" rel="noopener noreferrer">Все игры</a></p>
     <p id="menuStartupNote" class="word-picker-note" role="status">Если кнопка остаётся неактивной, откройте HTML в браузере. Предпросмотр файла может блокировать запуск игры.</p>
+    <p class="menu-exit-note menu-footer"><a href="https://t.me/amarynnis" target="_blank" rel="noopener noreferrer">Связь со мной</a> <span aria-hidden="true">·</span> <a href="https://t.me/amarynnis_channel" target="_blank" rel="noopener noreferrer">Все игры</a></p>
   </div>
   <section class="word-picker hidden" id="wordPicker" aria-labelledby="wordPickerTitle">
     <h2 id="wordPickerTitle" tabindex="-1">Выбери слова для заданий</h2>
