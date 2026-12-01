@@ -519,6 +519,9 @@ html.game-fullscreen #btnFsWin{top:var(--fullscreen-controls-top);left:max(var(-
 .menu-exit .btn{display:grid;place-items:center;min-height:44px;font-size:clamp(17px,5vw,21px);padding:7px 8px;text-align:center;white-space:nowrap}
 .menu-exit .btn:focus-visible{outline:2px solid #f2d487;outline-offset:3px}
 .menu-exit-note{margin:17px 0 0;padding-top:10px;border-top:1px solid #c6d3d04d;color:#e2e9e5;font-size:14px;line-height:1.55}
+.menu-footer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 10px;padding-top:16px;text-align:center}
+.menu-exit-note a{color:#fffaf0;text-underline-offset:3px}
+.menu-exit-note a:focus-visible{outline:2px solid #f2d487;outline-offset:3px}
 
 
 @media (any-pointer:coarse){
@@ -722,14 +725,29 @@ html.fullscreen-unavailable #hudbtns .fsb,html.fullscreen-unavailable #btnFsMenu
   margin:var(--fountain-feedback-gap) 0 0;line-height:var(--fountain-feedback-height);text-align:center
 }
 #dialog[data-task="3"] .task-actions{margin-top:var(--fountain-feedback-gap)}
-#fullscreenHelp{box-sizing:border-box;width:min(460px,92vw);max-height:85vh;overflow:auto;padding:18px;border:3px solid var(--inventory-panel-edge);border-radius:22px;background:#263e49;color:#fff0cc}
-#fullscreenHelp::backdrop{background:#0c1929aa}
-#fullscreenHelp h2{margin:0 44px 12px 0;font-size:22px}
+#fullscreenHelp{
+  box-sizing:border-box;width:min(460px,92vw);max-height:85vh;max-height:85dvh;
+  overflow:auto;padding:16px clamp(16px,5vw,30px) 20px;
+  border:3px solid var(--inventory-panel-edge);border-radius:26px;
+  background:var(--inventory-panel-fill);color:#fff;
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  box-shadow:0 14px 50px rgba(20,60,80,.45)
+}
+#fullscreenHelp::backdrop{background:#0c192974}
+#fullscreenHelp h2{
+  margin:0 44px 12px;min-height:44px;display:grid;place-items:center;
+  font-family:var(--disp);font-size:clamp(20px,5.6vw,29px);line-height:1.15;
+  text-align:center;text-wrap:balance;color:#fff0c8
+}
 #fullscreenHelp ol{padding-inline-start:24px}
 #fullscreenHelp li{margin-bottom:10px;line-height:1.5}
 #fullscreenHelp li::marker,#fullscreenHelp strong{color:#ffe0a0;font-weight:800}
 #fullscreenHelp form{position:absolute;top:10px;right:10px}
-#fullscreenHelp button{min-width:44px;min-height:44px}
+#fullscreenHelp button{
+  width:44px;height:44px;display:grid;place-items:center;padding:0;
+  border:1px solid #d9c899;border-radius:50%;
+  background:#f4df9f;color:#3e3527;font-size:24px;line-height:1
+}
 </style>
 </head>
 <body>
@@ -787,7 +805,7 @@ html.fullscreen-unavailable #hudbtns .fsb,html.fullscreen-unavailable #btnFsMenu
     <button class="btn primary" value="stay" autofocus>Остаться</button>
     <button class="btn alt" value="leave">Меню</button>
   </form>
-  <p class="menu-exit-note">Больше игр: <span id="moreGames">сайт</span> · написать мне @amarynnis</p>
+  <p class="menu-exit-note">Больше игр: <a id="moreGames" href="https://t.me/amarynnis_channel" target="_blank" rel="noopener noreferrer">тг канал</a> · написать мне <a href="https://t.me/amarynnis" target="_blank" rel="noopener noreferrer">@amarynnis</a></p>
 </dialog>
 
 <dialog id="fullscreenHelp" aria-labelledby="fullscreenHelpTitle">
@@ -815,6 +833,7 @@ html.fullscreen-unavailable #hudbtns .fsb,html.fullscreen-unavailable #btnFsMenu
       <button class="mode" data-m="closed"><div class="mn">Закрытые слоги</div><div class="ms">АР · ОР · УР</div></button>
     </div>
     <button type="button" class="play" id="btnWordPicker" disabled>Дальше</button>
+    <p class="menu-exit-note menu-footer"><a href="https://t.me/amarynnis" target="_blank" rel="noopener noreferrer">Связь со мной</a> <span aria-hidden="true">·</span> <a href="https://t.me/amarynnis_channel" target="_blank" rel="noopener noreferrer">Все игры</a></p>
     <p id="menuStartupNote" class="word-picker-note" role="status">Если кнопка остаётся неактивной, откройте HTML в браузере. Предпросмотр файла может блокировать запуск игры.</p>
   </div>
   <section class="word-picker hidden" id="wordPicker" aria-labelledby="wordPickerTitle">
@@ -831,7 +850,7 @@ html.fullscreen-unavailable #hudbtns .fsb,html.fullscreen-unavailable #btnFsMenu
 
 <div id="routeMap" class="hidden">
   <button id="routeMapToggle" type="button" aria-label="Карта" aria-controls="routeStops" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.8"/><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1Z" fill="currentColor" stroke="none"/><path d="M12 3.2v1.6m8.8 7.2h-1.6M12 20.8v-1.6m-8.8-7.2h1.6"/></svg></button>
-  <nav id="routeStops" class="hidden" aria-label="Переходы по лабиринту"><span data-stop="0" role="img" aria-label="Начало лабиринта"><svg viewBox="0 0 48 48" fill="none" stroke="#344856" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="7" width="36" height="34" rx="5" fill="#34664f"/><path d="M12 41V13h23v15H22v-8h7m-17 14h15v7m8-13v13" fill="none" stroke="#87b57d" stroke-width="3.4"/><path d="M7 41h10m14 0h9" stroke="#e4cd98"/></svg></span><button type="button" data-stop="1" aria-label="Старая калитка"><svg viewBox="0 0 48 48" fill="none" stroke="#344856" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h6v29H6Zm30 0h6v29h-6Z" fill="#b7ac96"/><path d="M12 39V21l12-5 12 5v18Zm4-18v18m5-20v20m6-20v20m5-18v18" fill="none" stroke="#9eadab" stroke-width="2"/><circle cx="9" cy="10" r="4" fill="#d3c1a3"/><circle cx="39" cy="10" r="4" fill="#d3c1a3"/><path d="M22 29v-3a3 3 0 0 1 6 0v3" fill="none" stroke="#ffdd82"/><rect x="20" y="28" width="10" height="8" rx="2" fill="#f0c85f"/></svg></button><button type="button" data-stop="2" aria-label="Каменный рыцарь"><svg viewBox="0 0 48 48" fill="none" stroke="#344856" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 41h23v-5H13Z" fill="#84949b"/><path d="M16 35 14 22l6-5h10l6 5-2 13Z" fill="#9dabb2"/><path d="M18 17V9l6-4 7 4v8l-6 3Z" fill="#bbc5c8"/><path d="M19 12h12m-6 0v6m9 17 5-17m-8 3 9 3" fill="none" stroke="#dbe1d9"/><path d="M12 22h11v8l-5 6-6-6Z" fill="#7f939a"/></svg></button><button type="button" data-stop="3" aria-label="Колючие розы"><svg viewBox="0 0 48 48" fill="none" stroke="#344856" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19q-2-7 8-8 4-8 11-3 7-4 12 2 9 0 7 10l-3 20H8Z" fill="#426c55"/><path d="M10 33q13 5 23-17M11 18q10 1 25 17" fill="none" stroke="#94b47b" stroke-width="2.3"/><g fill="#e6859c"><circle cx="13" cy="19" r="4"/><circle cx="34" cy="16" r="5"/><circle cx="25" cy="26" r="4.4"/><circle cx="36" cy="34" r="4"/><circle cx="12" cy="34" r="3"/></g></svg></button><button type="button" data-stop="4" aria-label="Волшебный фонтан"><svg viewBox="0 0 48 48" fill="none" stroke="#344856" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 37q0-6 17-6t17 6v3q0 4-17 4T7 40Z" fill="#c8b99e"/><ellipse cx="24" cy="36" rx="15" ry="4" fill="#79bbc9"/><path d="M21 36V21h6v15" fill="#ddd2b9"/><path d="M13 20q11 12 22 0Z" fill="#d4c8b0"/><path d="M24 21V6m-1 11q-10-14-16 4m18-4q10-14 16 4" fill="none" stroke="#91dcea" stroke-width="2.5"/></svg></button><button type="button" data-stop="5" aria-label="Подъёмный мост"><svg viewBox="0 0 48 48" fill="none" stroke="#344856" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15h8v25H5Zm30 0h8v25h-8Z" fill="#b1b8b5"/><path d="M4 15 9 6l5 9m20 0 5-9 5 9" fill="#5279a3"/><path d="M13 17h22v22H13Z" fill="#a36f49"/><path d="M18 18v20m6-20v20m6-20v20M13 25h22m-22 8h22" fill="none" stroke="#684f43"/><path d="M4 43q4-3 8 0t8 0 8 0 8 0 8 0" fill="none" stroke="#7ac9db"/></svg></button><button type="button" data-stop="6" aria-label="Осмотреть замок"><svg viewBox="0 0 48 48" fill="none" stroke="#344856" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19h11v23H5Zm27 0h11v23H32ZM15 24h18v18H15ZM19 12h10v15H19Z" fill="#a9bac7"/><path d="M4 19 10 8l7 11m14 0 7-11 6 11M17 13l7-11 7 11" fill="#6188b3"/><path d="M20 42v-8a4 4 0 0 1 8 0v8" fill="#775749"/><path d="M10 27v5m28-5v5M24 17v4" stroke="#ffe0a1" stroke-width="2.7"/></svg></button></nav>
+  <nav id="routeStops" class="hidden" aria-label="Переходы по лабиринту"><span data-stop="0" role="img" aria-label="Начало лабиринта"><svg viewBox="0 0 48 48" fill="none" stroke="#344856" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="7" width="36" height="34" rx="5" fill="#34664f"/><path d="M12 41V13h23v15H22v-8h7m-17 14h15v7m8-13v13" fill="none" stroke="#87b57d" stroke-width="3.4"/><path d="M7 41h10m14 0h9" stroke="#e4cd98"/></svg></span><button type="button" data-stop="1" aria-label="Старая калитка"><svg viewBox="0 0 48 48" fill="none" stroke="#344856" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h6v29H6Zm30 0h6v29h-6Z" fill="#b7ac96"/><path d="M12 39V21l12-5 12 5v18Zm4-18v18m5-20v20m6-20v20m5-18v18" fill="none" stroke="#9eadab" stroke-width="2"/><circle cx="9" cy="10" r="4" fill="#d3c1a3"/><circle cx="39" cy="10" r="4" fill="#d3c1a3"/><path d="M22 29v-3a3 3 0 0 1 6 0v3" fill="none" stroke="#ffdd82"/><rect x="20" y="28" width="10" height="8" rx="2" fill="#f0c85f"/></svg></button><button type="button" data-stop="2" aria-label="Каменный рыцарь"><svg viewBox="0 0 48 48" fill="none" stroke="#344856" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 41h23v-5H13Z" fill="#84949b"/><path d="M16 35 14 22l6-5h10l6 5-2 13Z" fill="#9dabb2"/><path d="M18 17V9l6-4 7 4v8l-6 3Z" fill="#bbc5c8"/><path d="M19 12h12m-6 0v6m9 17 5-17m-8 3 9 3" fill="none" stroke="#dbe1d9"/><path d="M12 22h11v8l-5 6-6-6Z" fill="#7f939a"/></svg></button><button type="button" data-stop="3" aria-label="Колючие розы"><svg viewBox="0 0 48 48" fill="none" stroke="#344856" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19q-2-7 8-8 4-8 11-3 7-4 12 2 9 0 7 10l-3 20H8Z" fill="#426c55"/><path d="M10 33q13 5 23-17M11 18q10 1 25 17" fill="none" stroke="#94b47b" stroke-width="2.3"/><g fill="#e6859c"><circle cx="13" cy="19" r="4"/><circle cx="34" cy="16" r="5"/><circle cx="25" cy="26" r="4.4"/><circle cx="36" cy="34" r="4"/><circle cx="12" cy="34" r="3"/></g></svg></button><button type="button" data-stop="4" aria-label="Волшебный фонтан"><svg viewBox="0 0 48 48" fill="none" stroke="#344856" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 37q0-6 17-6t17 6v3q0 4-17 4T7 40Z" fill="#c8b99e"/><ellipse cx="24" cy="36" rx="15" ry="4" fill="#79bbc9"/><path d="M21 36V21h6v15" fill="#ddd2b9"/><path d="M13 20q11 12 22 0Z" fill="#d4c8b0"/><path d="M24 21V6m-1 11q-10-14-16 4m18-4q10-14 16 4" fill="none" stroke="#91dcea" stroke-width="2.5"/></svg></button><button type="button" data-stop="5" aria-label="Подъёмный мост"><svg viewBox="0 0 48 48" fill="none" stroke="#344856" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15h8v25H5Zm30 0h8v25h-8Z" fill="#b1b8b5"/><path d="M4 15 9 6l5 9m20 0 5-9 5 9" fill="#5279a3"/><path d="M13 17h22v22H13Z" fill="#a36f49"/><path d="M18 18v20m6-20v20m6-20v20M13 25h22m-22 8h22" fill="none" stroke="#684f43"/><path d="M4 43q4-3 8 0t8 0 8 0 8 0 8 0" fill="none" stroke="#7ac9db"/></svg></button><span data-stop="6" role="img" aria-label="Замок — финиш"><svg viewBox="0 0 48 48" fill="none" stroke="#344856" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19h11v23H5Zm27 0h11v23H32ZM15 24h18v18H15ZM19 12h10v15H19Z" fill="#a9bac7"/><path d="M4 19 10 8l7 11m14 0 7-11 6 11M17 13l7-11 7 11" fill="#6188b3"/><path d="M20 42v-8a4 4 0 0 1 8 0v8" fill="#775749"/><path d="M10 27v5m28-5v5M24 17v4" stroke="#ffe0a1" stroke-width="2.7"/></svg></span></nav>
 </div>
 <div id="win" class="hidden">
   <button class="hb ic fsb" id="btnFsWin" title="Полный экран"><svg class="ex" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="co" viewBox="0 0 24 24"><path d="M20 10h-6V4M14 10l7-7M4 14h6v6M10 14l-7 7"/></svg></button>
@@ -1140,6 +1159,7 @@ const selectedWords=new Map([...wordCardsByMode].map(([mode,cards])=>[mode,new S
 function planExercises(mode){
   const data=DATA[mode],chosen=selectedWords.get(mode),tasks=Object.values(wordExercises);
   const stories=shuffle(data.t3.map((story,i)=>({story,reserved:new Set(storyWords[mode][i])})));
+  const knightTask=tasks.indexOf(wordExercises.t2);
   let best;
   for(const {story,reserved} of stories){
     const pools=tasks.map(task=>shuffle(task.entries(data).filter(item=>{
@@ -1148,7 +1168,15 @@ function planExercises(mode){
     })).map(item=>({item,word:task.word(item)})));
     const slots=[],owners=new Map();
     function assign(slot,seen){
-      for(const candidate of pools[slot.task]){
+      let candidates=pools[slot.task];
+      if(slot.task===knightTask){
+        const counts=[0,0,0];
+        for(const [word,owner] of owners){
+          if(owner.task===knightTask&&owner!==slot)counts[soundPosition(word)]++;
+        }
+        candidates=[...candidates].sort((a,b)=>counts[soundPosition(a.word)]-counts[soundPosition(b.word)]);
+      }
+      for(const candidate of candidates){
         if(seen.has(candidate.word))continue;
         seen.add(candidate.word);
         const owner=owners.get(candidate.word);
@@ -1168,6 +1196,17 @@ function planExercises(mode){
       if(slots.length===previousSize)break;
     }while(slots.length<chosen.size);
     const lists=tasks.map((_,i)=>shuffle(slots.filter(slot=>slot.task===i).map(slot=>slot.item)));
+    const knightGroups=[[],[],[]];
+    for(const item of lists[knightTask])knightGroups[soundPosition(wordExercises.t2.word(item))].push(item);
+    const balanced=[];
+    let previous=-1;
+    while(knightGroups.some(group=>group.length)){
+      const order=shuffle([0,1,2]).sort((a,b)=>knightGroups[b].length-knightGroups[a].length);
+      const next=order.find(i=>i!==previous&&knightGroups[i].length)??order[0];
+      balanced.push(knightGroups[next].pop());
+      previous=next;
+    }
+    lists[knightTask]=balanced;
     const missing=tasks.filter((_,i)=>!lists[i].length);
     if(!best||missing.length<best.missing.length||
       (missing.length===best.missing.length&&slots.length>best.size)){
@@ -1302,16 +1341,9 @@ const camera=new THREE.PerspectiveCamera(55,1,.1,500);
 
 function canvasTex(w,h,draw,rx,ry){
   const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);
-  let source=c;
-  if(useTouchGraphics&&Math.max(w,h)>256){
-    const scale=256/Math.max(w,h);
-    source=document.createElement('canvas');
-    source.width=Math.round(w*scale);source.height=Math.round(h*scale);
-    source.getContext('2d').drawImage(c,0,0,source.width,source.height);
-  }
-  const t=new THREE.CanvasTexture(source);
+  const t=new THREE.CanvasTexture(c);
   t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx||1,ry||1);
-  t.anisotropy=useTouchGraphics?1:4;
+  t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
   return t;
 }
 (function(){
@@ -2881,10 +2913,13 @@ function updateWaterAmbience(){
   setWaterLevel(ctx,river,riverLevel,870);
   setWaterLevel(ctx,fountain,active?fountainVolume(P.x,P.z,OB[3]):0);
 }
-function playEffectRecording(id,limit,fade=0,fromEnd=false,volume=1){
+function playEffectRecording(id,limit,fade=0,fromEnd=false,volume=1,offset=0){
   return loadEffectRecording(id)?.then(buffer=>{
     if(!buffer||!A.sfxOn)return;
-    const ctx=A.ctx,time=ctx.currentTime,duration=Math.min(buffer.duration,limit??buffer.duration);
+    const ctx=A.ctx,time=ctx.currentTime;
+    const start=fromEnd?Math.max(0,buffer.duration-(limit??buffer.duration)):offset;
+    const duration=Math.min(buffer.duration-start,limit??buffer.duration);
+    if(duration<=0)return;
     const source=ctx.createBufferSource();source.buffer=buffer;
     const gain=ctx.createGain();
     gain.gain.setValueAtTime(volume,time);
@@ -2894,7 +2929,7 @@ function playEffectRecording(id,limit,fade=0,fromEnd=false,volume=1){
     }
     source.connect(gain);gain.connect(A.sfx);
     source.onended=()=>{source.disconnect();gain.disconnect();};
-    source.start(time,fromEnd?buffer.duration-duration:0,duration);
+    source.start(time,start,duration);
   });
 }
 const obstacleSounds={
@@ -2902,7 +2937,7 @@ const obstacleSounds={
   statue:{clear(){return playEffectRecording('statueFallAudioData',2.1,.18);}},
   roses:{clear(){return playEffectRecording('roseRustleAudioData',2.1,.27);}},
   fountain:{
-    clear(){return playEffectRecording('fountainClearAudioData',2,.11,true);}
+    clear(){return playEffectRecording('fountainClearAudioData',1.9,.16,false,1,1.65);}
   },
   arch:{clear(){return playEffectRecording('bridgeLowerAudioData',2.2,.12,false,1.5);}}
 };
@@ -3074,7 +3109,7 @@ function update(dt){
     openCompletedObstacle();
   }else if(state==='finale'&&finale){
     finale.t+=dt;
-    if(finale.castlePreview||OB[4].t>=1){
+    if(OB[4].t>=1){
       const tx=CAST.x-9.5,tz=GARDEN.z;const ddx=tx-P.x,ddz=tz-P.z,d=Math.hypot(ddx,ddz);
       if(P.x>CAST.x-26)finale.open=true;
       if(d>.15){
@@ -3083,8 +3118,8 @@ function update(dt){
         P.x+=ddx/d*step;P.z+=ddz/d*step;
         P.heading+=angDiff(P.heading,Math.atan2(ddx,ddz))*damp(10,dt);moving=true;
       }
-      else if(!finale.done){finale.done=true;finale.fw=0;finale.n=0;if(!finale.castlePreview)burst(CAST.x-14.6,3.5,CAST.z,0xffd54a,90,7);}
-      if(finale.done&&!finale.castlePreview){
+      else if(!finale.done){finale.done=true;finale.fw=0;finale.n=0;burst(CAST.x-14.6,3.5,CAST.z,0xffd54a,90,7);}
+      if(finale.done){
         finale.fw+=dt;
         if(finale.fw>=4.2)showWin();
         if(finale.n<10&&finale.fw>.5+finale.n*.35){burst(CAST.x-17+rnd(-3,3),rnd(5,13),CAST.z+rnd(-9,9),pick([0xff8fa6,0xffd45e,0x9fd8ff,0xd6b8ff,0xffffff]),60,8);finale.n++;}
@@ -3366,8 +3401,8 @@ function beginObstacle(index){
 }
 function jumpToRouteStop(index){
   if(!exercisePlan||state==='menu'||state==='win'||menuExitDialog.open)return;
-  const obstacle=OB[index-1],castlePreview=index===OB.length+1;
-  if(!obstacle&&!castlePreview)return;
+  const obstacle=OB[index-1];
+  if(!obstacle)return;
   clearKeys();hideZoomCue();stopCameraDrag();thoughtHide();speechHide();
   pendingOpeningSpeech=false;openingCamera=null;cameraStillTime=0;
   intro=null;cur=null;finale=null;
@@ -3376,23 +3411,16 @@ function jumpToRouteStop(index){
   for(const o of OB){o.open=o.cleared&&o!==obstacle;o.t=o.open?1:0;}
   for(const d of DECO)d.armed=true;
   document.querySelectorAll('.flykey').forEach(node=>node.remove());
-  const heading=obstacle?.cell[1]%2===0?-1:1;
-  P.x=castlePreview?CAST.x-22:obstacle.x-heading*3.45;
-  P.z=castlePreview?CAST.z:obstacle.z;
+  const heading=obstacle.cell[1]%2===0?-1:1;
+  P.x=obstacle.x-heading*3.45;
+  P.z=obstacle.z;
   P.heading=heading*Math.PI/2;P.moving=false;P.gait=0;
   orbitYaw=heading>0?0:Math.PI;targetOrbitYaw=orbitYaw;orbitLift=0;targetOrbitLift=0;cameraFollowsHeading=false;
   dialogCameraShift=0;cameraReturnStarted=-Infinity;
   camPos.set(P.x-heading*9,4.45,P.z);camLook.set(P.x+heading*3.8,1.65,P.z);
   camera.position.copy(camPos);camera.lookAt(camLook);camInit=true;
-  if(castlePreview){
-    state='finale';
-    finale={castlePreview:true,done:false,t:0,fw:0,startX:P.x,cameraStart:camPos.clone(),lookStart:camLook.clone(),cameraShift:0};
-    selectRouteStop(index);
-    el.dpad.classList.add('hidden');
-  }else{
-    progress=obstacle.idx;
-    beginObstacle(obstacle.idx);
-  }
+  progress=obstacle.idx;
+  beginObstacle(obstacle.idx);
   SFX.menuClick();canvas.focus();
 }
 routeStops.addEventListener('click',event=>{
@@ -3827,14 +3855,14 @@ const TASKS=[task1,task2,task3,task4,task5];
 /* =====================================================================
    ЗАПУСК
    ===================================================================== */
-const qualityBudgets=useTouchGraphics?[260000,390000,560000,820000]:[500000,850000,1400000,2300000,3400000];
-let qualityTier=useTouchGraphics?1:3;
+const qualityBudgets=useTouchGraphics?[420000,650000,920000,1250000,1750000,2250000]:[500000,850000,1400000,2300000,3400000];
+let qualityTier=3;
 let frameTotal=0,frameCount=0,stableWindows=0;
 const fullscreenHelpPanel=$('#fullscreenHelp');
 function resize(){
   const w=window.innerWidth,h=window.innerHeight;
   const scaleLimit=Math.sqrt(qualityBudgets[qualityTier]/Math.max(1,w*h));
-  const pixelRatio=Math.min(window.devicePixelRatio||1,1.5,scaleLimit);
+  const pixelRatio=Math.min(window.devicePixelRatio||1,useTouchGraphics?2.4:1.5,scaleLimit);
   if(renderer.getPixelRatio()!==pixelRatio)renderer.setPixelRatio(pixelRatio);
   renderer.setSize(w,h,false);
   camera.aspect=w/h;camera.fov=(w/h<1)?72:55;camera.updateProjectionMatrix();
@@ -3854,9 +3882,10 @@ function loop(now){
     frameTotal+=elapsed;frameCount++;
     if(frameTotal>=1.25){
       const average=frameTotal/frameCount;
-      stableWindows=average<.019?stableWindows+1:0;
+      const recoveryThreshold=useTouchGraphics ? .035 : .019;
+      stableWindows=average<recoveryThreshold?stableWindows+1:0;
       let next=qualityTier;
-      if(average>.024)next=Math.max(0,qualityTier-1);
+      if(average>(useTouchGraphics ? .042 : .024))next=Math.max(0,qualityTier-1);
       else if(stableWindows>=3)next=Math.min(qualityTier+1,qualityBudgets.length-1);
       frameTotal=0;frameCount=0;
       if(next!==qualityTier){qualityTier=next;stableWindows=0;resize();}
