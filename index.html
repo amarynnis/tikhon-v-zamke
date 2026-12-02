@@ -357,6 +357,7 @@ html.game-fullscreen #btnFsWin{top:var(--fullscreen-controls-top);left:max(var(-
   display:block;width:var(--artifact-icon-width);height:var(--artifact-icon-height)
 }
 #keys .slot .artifact-icon{opacity:.67;filter:grayscale(1) blur(.9px)}
+#keys .slot[data-art="1"] .artifact-icon{transform:scale(1.22)}
 #keys .slot.lit{background:#3d6059;border-color:#ffdc80;box-shadow:0 0 14px rgba(255,214,112,.52),inset 0 0 12px rgba(255,214,112,.16)}
 #keys .slot.lit .artifact-icon,#dialog .reward .artifact-icon,.flykey .artifact-icon{
   opacity:1;filter:drop-shadow(0 1px 1px #63481f) drop-shadow(0 0 5px rgba(255,213,104,.62))
@@ -751,6 +752,8 @@ html.fullscreen-unavailable #hudbtns .fsb,html.fullscreen-unavailable #btnFsMenu
 }
 #menu .mcard{padding-bottom:0;border-bottom-width:14px}
 #menu .menu-footer{margin:8px 0 0;padding:12px 0 0}
+#bridgeNotice{position:fixed;z-index:12;transform:translate(-50%,-100%);width:max-content;max-width:min(360px,85vw);box-sizing:border-box;padding:9px 15px;border:2px solid var(--inventory-panel-edge);border-radius:16px;background:var(--inventory-panel-fill);backdrop-filter:blur(7px);color:#fff0c8;text-align:center;font-weight:800;font-size:clamp(15px,3.8vw,19px);pointer-events:none}
+#dialog[data-task="3"] #o4.two-positions{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,300px)}
 </style>
 </head>
 <body>
@@ -789,6 +792,7 @@ html.fullscreen-unavailable #hudbtns .fsb,html.fullscreen-unavailable #btnFsMenu
   <button class="hb ic fsb" title="Полный экран"><svg class="ex" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="co" viewBox="0 0 24 24"><path d="M20 10h-6V4M14 10l7-7M4 14h6v6M10 14l-7 7"/></svg></button>
 </div>
 <div id="toast" class="hidden"></div>
+<div id="bridgeNotice" class="hidden" role="status">Сначала вернись и пройди все испытания</div>
 <div id="thought" class="hidden"><div class="tb" id="tb"></div><i class="t1"></i><i class="t2"></i></div>
 <div id="dpad" class="hidden">
   <button class="u" data-k="up" aria-label="Вперёд">▲</button><button class="l" data-k="left" aria-label="Повернуть налево">◀</button><button class="d" data-k="down" aria-label="Назад">▼</button><button class="rr" data-k="right" aria-label="Повернуть направо">▶</button>
@@ -1080,7 +1084,7 @@ const DATA={
   t5:[[['grass','трава'],[['elephant','слон'],['strawberry','клубника']]],[['dragon','дракон'],[['globe','глобус'],['flag','флаг']]],[['rabbit','кролик'],[['pancake','блин'],['globe','глобус']]],[['roof','крыша'],[['clown','клоун'],['raincoat','плащ']]],[['pear','груша'],[['raft','плот'],['flag','флаг']]],[['bucket','ведро'],[['milk','молоко'],['table','стол']]]]
  }
 };
-const addedWords={"open":[["ранец","🎒","m","ранцев"],["ракушка","🐚","f","ракушек"],["ракетка","🎾","f","ракеток"],["расчёска","🪮","f","расчёсок"],["растение","🪴","n","растений"],["баран","🐏","m","баранов"],["жираф","🦒","m","жирафов"],["гитара","🎸","f","гитар"],["муравей","🐜","m","муравьёв"],["парашют","🪂","m","парашютов"],["карандаш","✏️","m","карандашей"],["мороженое","🍦","n"],["коробка","📦","f","коробок"],["корона","👑","f","корон"],["рысь","🐈","f","рысей"],["руль","🛞","m","рулей"],["ручка","🖊️","f","ручек"],["рубин","💎","m","рубинов"],["ружьё","🎯","n","ружей"],["ручей","🏞️","m","ручьёв"],["рулет","🍥","m","рулетов"],["русалка","🧜‍♀️","f","русалок"],["кенгуру","🦘","m","кенгуру"],["кукуруза","🌽","f"],["карусель","🎠","f","каруселей"]],"closed":[["шар","🎈","m","шаров"],["комар","mosquito","m","комаров"],["ягуар","🐆","m","ягуаров"],["кальмар","🦑","m","кальмаров"],["повар","cook","m","поваров"],["сахар","🧂","m"],["арбуз","watermelon","m","арбузов"],["корзина","basket","f","корзин"],["картошка","potato","f"],["забор","🪵","m","заборов"],["мухомор","🍄","m","мухоморов"],["помидор","🍅","m","помидоров"],["светофор","🚦","m","светофоров"],["ковёр","🟫","m","ковров"],["мир","🌍","m","миров"]],"cluster":[["трамвай","🚋","m","трамваев"],["тролль","🧌","m","троллей"],["трава","grass","f"],["дрова","wood"],["пудра","🪞","f"],["краб","🦀","m","крабов"],["крот","🐾","m","кротов"],["кролик","rabbit","m","кроликов"],["круг","🔵","m","кругов"],["кружка","mug","f","кружек"],["крыса","🐀","f","крыс"],["крыша","roof","f","крыш"],["крокодил","croc","m","крокодилов"],["кроссовки","👟"],["икра","🥄","f"],["градусник","🌡️","m","градусников"],["груша","pear","f","груш"],["гранат","🍎","m","гранатов"],["гроза","storm","f","гроз"],["швабра","🧹","f","швабр"]]};
+const addedWords={"open":[["ранец","🎒","m","ранцев"],["ракушка","🐚","f","ракушек"],["ракетка","🎾","f","ракеток"],["расчёска","🪮","f","расчёсок"],["растение","🪴","n","растений"],["баран","🐏","m","баранов"],["жираф","🦒","m","жирафов"],["гитара","🎸","f","гитар"],["муравей","🐜","m","муравьёв"],["парашют","🪂","m","парашютов"],["карандаш","✏️","m","карандашей"],["мороженое","🍦","n"],["коробка","📦","f","коробок"],["корона","👑","f","корон"],["рысь","🐈","f","рысей"],["руль","🛞","m","рулей"],["ручка","🖊️","f","ручек"],["рубин","💎","m","рубинов"],["ружьё","🎯","n"],["ручей","🏞️","m","ручьёв"],["рулет","🍥","m","рулетов"],["русалка","🧜‍♀️","f","русалок"],["кенгуру","🦘","m","кенгуру"],["кукуруза","🌽","f"],["карусель","🎠","f","каруселей"]],"closed":[["шар","🎈","m","шаров"],["комар","mosquito","m","комаров"],["ягуар","🐆","m","ягуаров"],["кальмар","🦑","m","кальмаров"],["повар","cook","m","поваров"],["сахар","🧂","m"],["арбуз","watermelon","m","арбузов"],["корзина","basket","f","корзин"],["картошка","potato","f"],["забор","🪵","m","заборов"],["мухомор","🍄","m","мухоморов"],["помидор","🍅","m","помидоров"],["светофор","🚦","m","светофоров"],["ковёр","🟫","m","ковров"],["мир","🌍","m","миров"]],"cluster":[["трамвай","🚋","m","трамваев"],["тролль","🧌","m","троллей"],["трава","grass","f"],["дрова","wood"],["пудра","🪞","f"],["краб","🦀","m","крабов"],["крот","🐾","m","кротов"],["кролик","rabbit","m","кроликов"],["круг","🔵","m","кругов"],["кружка","mug","f","кружек"],["крыса","🐀","f","крыс"],["крыша","roof","f","крыш"],["крокодил","croc","m","крокодилов"],["кроссовки","👟"],["икра","🥄","f"],["градусник","🌡️","m","градусников"],["груша","pear","f","груш"],["гранат","🍎","m","гранатов"],["гроза","storm","f"],["швабра","🧹","f","швабр"]]};
 const oneByGender={m:'один',f:'одна',n:'одно'};
 for(const [mode,words] of Object.entries(addedWords)){
   const data=DATA[mode];
@@ -1163,59 +1167,68 @@ function planExercises(mode){
   const data=DATA[mode],chosen=selectedWords.get(mode),tasks=Object.values(wordExercises);
   const stories=shuffle(data.t3.map((story,i)=>({story,reserved:new Set(storyWords[mode][i])})));
   const knightTask=tasks.indexOf(wordExercises.t2);
+  const fountainTask=tasks.indexOf(wordExercises.t4);
   let best;
-  for(const {story,reserved} of stories){
-    const pools=tasks.map(task=>shuffle(task.entries(data).filter(item=>{
-      const word=task.word(item);
-      return chosen.has(word)&&!reserved.has(word);
-    })).map(item=>({item,word:task.word(item)})));
-    const slots=[],owners=new Map();
-    function assign(slot,seen){
-      let candidates=pools[slot.task];
-      if(slot.task===knightTask){
-        const counts=[0,0,0];
-        for(const [word,owner] of owners){
-          if(owner.task===knightTask&&owner!==slot)counts[soundPosition(word)]++;
+  const tryEnding=mode!=='open'&&data.t4.some(item=>chosen.has(item[1])&&soundPosition(item[1])===2);
+  for(const reserveEnding of tryEnding?[true,false]:[false]){
+    for(const {story,reserved} of stories){
+      const pools=tasks.map(task=>shuffle(task.entries(data).filter(item=>{
+        const word=task.word(item);
+        return chosen.has(word)&&!reserved.has(word);
+      })).map(item=>({item,word:task.word(item)})));
+      const slots=[],owners=new Map();
+      function assign(slot,seen){
+        let candidates=pools[slot.task];
+        if(slot.task===knightTask){
+          const counts=[0,0,0];
+          for(const [word,owner] of owners){
+            if(owner.task===knightTask&&owner!==slot)counts[soundPosition(word)]++;
+          }
+          candidates=[...candidates].sort((a,b)=>counts[soundPosition(a.word)]-counts[soundPosition(b.word)]);
         }
-        candidates=[...candidates].sort((a,b)=>counts[soundPosition(a.word)]-counts[soundPosition(b.word)]);
+        for(const candidate of candidates){
+          if(seen.has(candidate.word)||(slot.ending&&soundPosition(candidate.word)!==2))continue;
+          seen.add(candidate.word);
+          const owner=owners.get(candidate.word);
+          if(owner&&!assign(owner,seen))continue;
+          owners.set(candidate.word,slot);
+          slot.item=candidate.item;
+          return true;
+        }
+        return false;
       }
-      for(const candidate of candidates){
-        if(seen.has(candidate.word))continue;
-        seen.add(candidate.word);
-        const owner=owners.get(candidate.word);
-        if(owner&&!assign(owner,seen))continue;
-        owners.set(candidate.word,slot);
-        slot.item=candidate.item;
-        return true;
+      if(reserveEnding){
+        const endingSlot={task:fountainTask,item:null,ending:true};
+        if(!assign(endingSlot,new Set()))continue;
+        slots.push(endingSlot);
       }
-      return false;
-    }
-    do{
-      const previousSize=slots.length;
-      for(const task of shuffle(tasks.map((_,index)=>index))){
-        const slot={task,item:null};
-        if(assign(slot,new Set()))slots.push(slot);
+      do{
+        const previousSize=slots.length;
+        for(const task of shuffle(tasks.map((_,index)=>index))){
+          const slot={task,item:null};
+          if(assign(slot,new Set()))slots.push(slot);
+        }
+        if(slots.length===previousSize)break;
+      }while(slots.length<chosen.size);
+      const lists=tasks.map((_,i)=>shuffle(slots.filter(slot=>slot.task===i).map(slot=>slot.item)));
+      const knightGroups=[[],[],[]];
+      for(const item of lists[knightTask])knightGroups[soundPosition(wordExercises.t2.word(item))].push(item);
+      const balanced=[];
+      let previous=-1;
+      while(knightGroups.some(group=>group.length)){
+        const order=shuffle([0,1,2]).sort((a,b)=>knightGroups[b].length-knightGroups[a].length);
+        const next=order.find(i=>i!==previous&&knightGroups[i].length)??order[0];
+        balanced.push(knightGroups[next].pop());
+        previous=next;
       }
-      if(slots.length===previousSize)break;
-    }while(slots.length<chosen.size);
-    const lists=tasks.map((_,i)=>shuffle(slots.filter(slot=>slot.task===i).map(slot=>slot.item)));
-    const knightGroups=[[],[],[]];
-    for(const item of lists[knightTask])knightGroups[soundPosition(wordExercises.t2.word(item))].push(item);
-    const balanced=[];
-    let previous=-1;
-    while(knightGroups.some(group=>group.length)){
-      const order=shuffle([0,1,2]).sort((a,b)=>knightGroups[b].length-knightGroups[a].length);
-      const next=order.find(i=>i!==previous&&knightGroups[i].length)??order[0];
-      balanced.push(knightGroups[next].pop());
-      previous=next;
+      lists[knightTask]=balanced;
+      const missing=tasks.filter((_,i)=>!lists[i].length);
+      if(!best||missing.length<best.missing.length||
+        (missing.length===best.missing.length&&slots.length>best.size)){
+        best={story,lists,missing,size:slots.length};
+      }
+      if(!missing.length)return best;
     }
-    lists[knightTask]=balanced;
-    const missing=tasks.filter((_,i)=>!lists[i].length);
-    if(!best||missing.length<best.missing.length||
-      (missing.length===best.missing.length&&slots.length>best.size)){
-      best={story,lists,missing,size:slots.length};
-    }
-    if(!missing.length)break;
   }
   return best;
 }
@@ -2848,11 +2861,11 @@ const waterAmbience={river:{buffer:null,node:null},fountain:{buffer:null,node:nu
 function riverVolume(x,z){
   const {left,right,z:center,length}=BRIDGE_RIVER;
   const dx=Math.max(left-x,x-right,0),dz=Math.max(Math.abs(z-center)-length/2,0);
-  return .79*smoothstep(clamp(1-Math.hypot(dx,dz)/11,0,1));
+  return .03*smoothstep(clamp(1-Math.hypot(dx,dz)/11,0,1));
 }
 function fountainVolume(x,z,fountain){
   if(fountain.open)return 0;
-  return .92*smoothstep(clamp(1-Math.hypot(x-fountain.x,z-fountain.z)/11,0,1));
+  return .25*smoothstep(clamp(1-Math.hypot(x-fountain.x,z-fountain.z)/11,0,1));
 }
 function makeFountainLoop(ctx,recording){
   const overlap=Math.max(1,Math.min(Math.floor(recording.length/4),Math.round(recording.sampleRate*.4)));
@@ -3046,6 +3059,7 @@ function angDiff(a,b){let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+
 
 /* ---------- обновление ---------- */
 const bubbleAnchor=new THREE.Vector3();
+const bridgeNotice=$('#bridgeNotice'),bridgeAnchor=new THREE.Vector3();
 const camPos=new THREE.Vector3(),camLook=new THREE.Vector3();let camInit=false,dialogCameraShift=0,cameraReturnStarted=-Infinity;const _cd=new THREE.Vector3();
 function update(dt){
   time+=dt;
@@ -3096,7 +3110,10 @@ function update(dt){
     for(const d of DECO){if(d!==decoration)d.armed=true;}
     // препятствие рядом?
     const o=OB[progress];
-    if(!decoration&&o&&!o.open&&Math.hypot(P.x-o.x,P.z-o.z)<5.1){
+    const bridge=OB[4];
+    if(bridge.cleared&&OB.every(stop=>stop.cleared)&&Math.hypot(P.x-bridge.x,P.z-bridge.z)<5.1){
+      startBridgeFinale();
+    }else if(!decoration&&o&&!o.cleared&&!o.open&&Math.hypot(P.x-o.x,P.z-o.z)<5.1){
       beginObstacle(progress);
     }else if(decoration&&decoration.armed){
       decoration.armed=false;
@@ -3274,6 +3291,22 @@ function update(dt){
     camera.clearViewOffset();
   }
 
+  const bridge=OB[4];
+  let showBridgeNotice=false;
+  if(state==='play'&&bridge.cleared&&!OB.every(stop=>stop.cleared)&&Math.hypot(P.x-bridge.x,P.z-bridge.z)<8){
+    camera.updateMatrixWorld();
+    bridgeAnchor.set(bridge.x,4.85,bridge.z).project(camera);
+    showBridgeNotice=bridgeAnchor.z>-1&&bridgeAnchor.z<1&&Math.abs(bridgeAnchor.x)<1&&Math.abs(bridgeAnchor.y)<1;
+    if(showBridgeNotice){
+      if(bridgeNotice.classList.contains('hidden'))SFX.taskTap(false);
+      bridgeNotice.classList.remove('hidden');
+      const half=bridgeNotice.offsetWidth/2+8;
+      bridgeNotice.style.left=clamp((bridgeAnchor.x*.5+.5)*window.innerWidth,half,window.innerWidth-half)+'px';
+      const hudBottom=el.hud.getBoundingClientRect().bottom;
+      bridgeNotice.style.top=Math.max(hudBottom+10+bridgeNotice.offsetHeight,(.5-bridgeAnchor.y*.5)*window.innerHeight)+'px';
+    }
+  }
+  bridgeNotice.classList.toggle('hidden',!showBridgeNotice);
   const thought=$('#thought'), speech=el.toast;
   const thoughtVisible=!thought.classList.contains('hidden');
   const speechVisible=!speech.classList.contains('hidden');
@@ -3411,7 +3444,7 @@ function jumpToRouteStop(index){
   intro=null;cur=null;finale=null;
   el.dialog.classList.add('hidden');el.dialog.classList.remove('task-preview');
   A.duck=false;applyMusic();musicStart();
-  for(const o of OB){o.open=o.cleared&&o!==obstacle;o.t=o.open?1:0;}
+  for(const o of OB){o.open=o.idx!==4&&o.cleared&&o!==obstacle;o.t=o.open?1:0;}
   for(const d of DECO)d.armed=true;
   document.querySelectorAll('.flykey').forEach(node=>node.remove());
   const heading=obstacle.cell[1]%2===0?-1:1;
@@ -3423,7 +3456,10 @@ function jumpToRouteStop(index){
   camPos.set(P.x-heading*9,4.45,P.z);camLook.set(P.x+heading*3.8,1.65,P.z);
   camera.position.copy(camPos);camera.lookAt(camLook);camInit=true;
   progress=obstacle.idx;
-  beginObstacle(obstacle.idx);
+  if(obstacle.idx===4&&obstacle.cleared){
+    if(OB.every(stop=>stop.cleared))startBridgeFinale();
+    else{state='play';el.dpad.classList.remove('hidden');selectRouteStop(index);}
+  }else beginObstacle(obstacle.idx);
   SFX.menuClick();canvas.focus();
 }
 routeStops.addEventListener('click',event=>{
@@ -3728,17 +3764,28 @@ function finishObstacle(){
   dBody.innerHTML='<div class="reward">'+artifactHTML(i,'bag-item')+'</div>';dBtns.innerHTML='';hint('');SFX.key();
   cur.rewardEndsAt=time+2.8;
 }
+function startBridgeFinale(){
+  const bridge=OB[4];
+  bridge.open=true;SFX.obstacle(bridge.key,'clear');
+  clearKeys();selectRouteStop(OB.length+1);
+  state='finale';
+  finale={done:false,t:0,fw:0,startX:P.x,cameraStart:camPos.clone(),lookStart:camLook.clone(),cameraShift:dialogCameraShift};
+  el.dpad.classList.add('hidden');say('Мостик опустился! Бегу домой, в свой замок!',6000);
+}
 function openCompletedObstacle(){
   const i=cur.i,o=OB[i];
   cameraReturnStarted=time;
-  el.dialog.classList.add('hidden');A.duck=false;applyMusic();o.open=true;o.cleared=true;SFX.obstacle(o.key,'clear');
+  el.dialog.classList.add('hidden');A.duck=false;applyMusic();o.cleared=true;
+  if(i!==4){o.open=true;SFX.obstacle(o.key,'clear');}
   burst(o.x,2,o.z,0xffd54a,70,6);burst(o.x,3,o.z,0xb48cff,40,4);
   flyKey(i);progress=i+1;
   while(OB[progress]?.cleared)progress++;
-  if(i===4){selectRouteStop(OB.length+1);state='finale';finale={done:false,t:0,fw:0,startX:P.x,cameraStart:camPos.clone(),lookStart:camLook.clone(),cameraShift:dialogCameraShift};el.dpad.classList.add('hidden');say('Мостик опустился! Бегу домой, в свой замок!',6000);}
-  else{state='play';el.dpad.classList.remove('hidden');
-    const msgs=['Ура, железная калитка открылась! Идём дальше!','Рыцарь ушёл под землю. Спасибо, друг!','Розы расступились! Какие красивые!','Фонтан успокоился. Мы почти дома!'];say(msgs[i],4500);}
+  if(i===4&&OB.every(stop=>stop.cleared)){startBridgeFinale();return;}
+  state='play';el.dpad.classList.remove('hidden');
+  const msgs=['Ура, железная калитка открылась! Идём дальше!','Рыцарь ушёл под землю. Спасибо, друг!','Розы расступились! Какие красивые!','Фонтан успокоился. Мы почти дома!'];
+  if(i!==4)say(msgs[i],4500);
 }
+
 
 /* 1. Калитка: один — много */
 function task1(){
@@ -3819,7 +3866,9 @@ function task4(){
   frame();const it=cur.items[cur.step];let solved=false;
   dBody.innerHTML='<div class="task-stage"><div class="word-picture hint-layout"><div class="task-hero hint-art">'+pic(it[0])+'</div><div class="task-label picture-hint" id="w4">'+up(it[1])+'</div></div><div class="opts row" id="o4"></div></div>';
   const box=$('#o4');
-  ['в начале','в середине','в конце'].forEach((t,k)=>{
+  const positions=mode==='open'?['в начале','в середине']:['в начале','в середине','в конце'];
+  box.classList.toggle('two-positions',positions.length===2);
+  positions.forEach((t,k)=>{
     const b=document.createElement('button');b.className='opt';b.textContent=t;
     if(k===soundPosition(it[1]))setChoiceHintTarget(b);
     b.addEventListener('click',()=>{
